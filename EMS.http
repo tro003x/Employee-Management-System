@@ -1,0 +1,6 @@
+@EMS_HostAddress = http://localhost:5012
+
+GET {{EMS_HostAddress}}/  /
+Accept: application/json
+
+###
