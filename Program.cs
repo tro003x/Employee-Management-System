@@ -11,9 +11,10 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
+
+builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer("name=DefaultConnection"));
 var app = builder.Build();
 
-builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer("name =ConnectionStrings:DefaultConnection"));
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
