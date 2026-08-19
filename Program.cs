@@ -15,6 +15,10 @@ builder.Services.AddOpenApi();
 builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer("name=DefaultConnection"));
 var app = builder.Build();
 
+var dbContext = app.Services.CreateScope().ServiceProvider.GetRequiredService<AppDbContext>();
+var dataSeedHelper = new DataSeedHelper(dbContext);
+dataSeedHelper.InsertData();
+
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
