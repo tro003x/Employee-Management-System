@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using EMS.Data;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EMS.Controllers
@@ -7,11 +8,16 @@ namespace EMS.Controllers
     [ApiController]
     public class EmployeeController : ControllerBase
     {
+        private readonly AppDbContext dbContext;
+        public EmployeeController(AppDbContext dbContext)
+        {
+            this.dbContext = dbContext;
+        }
         [HttpGet]
 
         public IActionResult Get()
         {
-            return Ok(new { Message = "Server Running" });
+            return Ok(dbContext.Employees.ToList());
         }
     }
 }
