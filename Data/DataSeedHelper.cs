@@ -16,13 +16,13 @@
                     new Entity.Employee
                     {
                         Name = "John Doe",
-                        Id = 1,
+                        //Id = 1,
                     });
                 dbContext.Employees.Add(
                     new Entity.Employee
                     {
                         Name = "Jane Smith",
-                        Id = 2,
+                        //Id = 2,
                     });
             }
             dbContext.SaveChanges();
